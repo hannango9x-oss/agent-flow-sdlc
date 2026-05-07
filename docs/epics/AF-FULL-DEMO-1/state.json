@@ -1,0 +1,39 @@
+{
+  "id": "AF-FULL-DEMO-1",
+  "title": "Login and Checkout Full SDLC Demo",
+  "description": "Full test data for AgentFlow dashboard and sdlc-full flow covering login and checkout.",
+  "status": "done",
+  "createdAt": "2026-05-08T01:30:00.000Z",
+  "pipeline": "sdlc-full",
+  "agents": [
+    "ba-analyze-context",
+    "plan",
+    "design",
+    "test-plan",
+    "implement",
+    "review",
+    "test-script",
+    "run-tests",
+    "test-analysis",
+    "delivery-readiness",
+    "release",
+    "monitor",
+    "doc-sync"
+  ],
+  "currentStep": 12,
+  "stepStates": [
+    { "agent": "ba-analyze-context", "status": "done", "startedAt": "2026-05-08T01:30:00.000Z", "finishedAt": "2026-05-08T01:31:00.000Z" },
+    { "agent": "plan", "status": "done", "startedAt": "2026-05-08T01:31:00.000Z", "finishedAt": "2026-05-08T01:32:00.000Z" },
+    { "agent": "design", "status": "done", "startedAt": "2026-05-08T01:32:00.000Z", "finishedAt": "2026-05-08T01:33:00.000Z" },
+    { "agent": "test-plan", "status": "done", "startedAt": "2026-05-08T01:33:00.000Z", "finishedAt": "2026-05-08T01:34:00.000Z" },
+    { "agent": "implement", "status": "done", "startedAt": "2026-05-08T01:34:00.000Z", "finishedAt": "2026-05-08T01:35:00.000Z" },
+    { "agent": "review", "status": "done", "startedAt": "2026-05-08T01:35:00.000Z", "finishedAt": "2026-05-08T01:36:00.000Z" },
+    { "agent": "test-script", "status": "done", "startedAt": "2026-05-08T01:36:00.000Z", "finishedAt": "2026-05-08T01:37:00.000Z" },
+    { "agent": "run-tests", "status": "done", "startedAt": "2026-05-08T01:37:00.000Z", "finishedAt": "2026-05-08T01:38:00.000Z" },
+    { "agent": "test-analysis", "status": "done", "startedAt": "2026-05-08T01:38:00.000Z", "finishedAt": "2026-05-08T01:39:00.000Z" },
+    { "agent": "delivery-readiness", "status": "done", "startedAt": "2026-05-08T01:39:00.000Z", "finishedAt": "2026-05-08T01:40:00.000Z" },
+    { "agent": "release", "status": "done", "startedAt": "2026-05-08T01:40:00.000Z", "finishedAt": "2026-05-08T01:41:00.000Z" },
+    { "agent": "monitor", "status": "done", "startedAt": "2026-05-08T01:41:00.000Z", "finishedAt": "2026-05-08T01:42:00.000Z" },
+    { "agent": "doc-sync", "status": "done", "startedAt": "2026-05-08T01:42:00.000Z", "finishedAt": "2026-05-08T01:43:00.000Z" }
+  ]
+}

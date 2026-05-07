@@ -1,0 +1,5 @@
+{
+  "epic": "AF-FULL-DEMO-1",
+  "features": "login,checkout",
+  "environment": "qa"
+}

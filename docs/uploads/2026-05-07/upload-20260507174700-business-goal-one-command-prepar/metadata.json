@@ -1,0 +1,32 @@
+{
+  "id": "upload-20260507174700-business-goal-one-command-prepar",
+  "title": "Business goal: one command prepares an epic from a Jira requirement Acceptance criteria: add source, build context, run BA offline, build traceability, write preflight report.",
+  "sourceType": "jira_ticket",
+  "usageType": "attach_to_epic",
+  "status": "context_built",
+  "sourceName": "Business goal: one command prepares an epic from a Jira requirement. Acceptance criteria: add source, build context, run BA offline, build traceability, write preflight report.",
+  "sourcePath": "Business goal: one command prepares an epic from a Jira requirement. Acceptance criteria: add source, build context, run BA offline, build traceability, write preflight report.",
+  "uploadedAt": "2026-05-07T17:47:00.539Z",
+  "attachedAt": "2026-05-07T17:47:00.539Z",
+  "target": {
+    "type": "epic",
+    "id": "AF-PREPARE-1"
+  },
+  "affectedAreas": [
+    "intake",
+    "preflight"
+  ],
+  "confidence": 1,
+  "files": {
+    "metadata": "docs/uploads/2026-05-07/upload-20260507174700-business-goal-one-command-prepar/metadata.json",
+    "original": "docs/uploads/2026-05-07/upload-20260507174700-business-goal-one-command-prepar/source.txt",
+    "extracted": "docs/uploads/2026-05-07/upload-20260507174700-business-goal-one-command-prepar/source.txt"
+  },
+  "revision": 1,
+  "contentHash": "ea1897fbe48e2082834192ef432f05838fea845290e1ec3d9d7da12c7d40e259",
+  "revisions": [],
+  "notes": [
+    "Inline text source stored as source.txt."
+  ],
+  "contextBuiltAt": "2026-05-07T17:47:00.563Z"
+}

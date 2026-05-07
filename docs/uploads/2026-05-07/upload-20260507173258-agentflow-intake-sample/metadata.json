@@ -1,0 +1,30 @@
+{
+  "id": "upload-20260507173258-agentflow-intake-sample",
+  "title": "agentflow intake sample",
+  "sourceType": "jira_ticket",
+  "usageType": "attach_to_epic",
+  "status": "context_built",
+  "sourceName": "/private/tmp/agentflow-intake-sample.md",
+  "sourcePath": "/private/tmp/agentflow-intake-sample.md",
+  "uploadedAt": "2026-05-07T17:32:58.233Z",
+  "attachedAt": "2026-05-07T17:32:58.233Z",
+  "target": {
+    "type": "epic",
+    "id": "AF-INTAKE-1"
+  },
+  "affectedAreas": [
+    "checkout",
+    "payment"
+  ],
+  "confidence": 0.82,
+  "files": {
+    "metadata": "docs/uploads/2026-05-07/upload-20260507173258-agentflow-intake-sample/metadata.json",
+    "original": "docs/uploads/2026-05-07/upload-20260507173258-agentflow-intake-sample/original.md",
+    "extracted": "docs/uploads/2026-05-07/upload-20260507173258-agentflow-intake-sample/extracted.md"
+  },
+  "notes": [
+    "Classified by Jira/story keywords."
+  ],
+  "classifiedAt": "2026-05-07T17:33:02.012Z",
+  "contextBuiltAt": "2026-05-07T17:36:25.808Z"
+}

@@ -1,0 +1,31 @@
+{
+  "epicId": "AF-DASH-INTAKE-1",
+  "readiness": {
+    "score": 0,
+    "total": 1,
+    "ready": 0,
+    "needsAc": 0,
+    "needsRule": 1,
+    "needsTest": 0,
+    "blockers": [
+      "No TEST-PLAN.md or TEST-SCRIPT.md found yet."
+    ]
+  },
+  "items": [
+    {
+      "id": "REQ-01-01",
+      "text": "Business goal: users can add requirement sources from dashboard. Acceptance criteria: add source, build context, run BA offline analysis.",
+      "source": "upload-20260507173750-dashboard-intake-story",
+      "sourceType": "jira_ticket",
+      "area": "dashboard",
+      "businessRules": [],
+      "acceptanceCriteria": [
+        "Business goal: users can add requirement sources from dashboard. Acceptance criteria: add source, build context, run BA offline analysis.",
+        "Given context artifacts exist, when BA analysis runs, then domain model, business rules, acceptance criteria, gap analysis, and implementation brief are produced.",
+        "Given requirement sources are attached, when context is built, then AgentFlow writes requirement, business context, open questions, and context pack artifacts."
+      ],
+      "tests": [],
+      "status": "needs_rule"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "agentflow",
+  "version": "0.1.0",
+  "description": "AgentFlow CLI",
+  "main": "./dist/index.js",
+  "bin": {
+    "agentflow": "./dist/index.js"
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "build": "tsc -p ./",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@agentflow/core": "workspace:*",
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.0.0"
+  }
+}

@@ -1,0 +1,1 @@
+Business goal: one command prepares an epic from a Jira requirement. Acceptance criteria: add source, build context, run BA offline, build traceability, write preflight report.

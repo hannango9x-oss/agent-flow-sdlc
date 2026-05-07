@@ -1,0 +1,30 @@
+{
+  "epicId": "AF-PREPARE-1",
+  "mode": "business",
+  "readiness": {
+    "score": 0,
+    "total": 1,
+    "ready": 0,
+    "needsAc": 0,
+    "needsRule": 1,
+    "needsTest": 0,
+    "blockers": []
+  },
+  "items": [
+    {
+      "id": "REQ-01-01",
+      "text": "Business goal: one command prepares an epic from a Jira requirement. Acceptance criteria: add source, build context, run BA offline, build traceability, write preflight report.",
+      "source": "upload-20260507174700-business-goal-one-command-prepar",
+      "sourceType": "jira_ticket",
+      "area": "intake",
+      "businessRules": [],
+      "acceptanceCriteria": [
+        "Business goal: one command prepares an epic from a Jira requirement. Acceptance criteria: add source, build context, run BA offline, build traceability, write preflight report.",
+        "Given context artifacts exist, when BA analysis runs, then domain model, business rules, acceptance criteria, gap analysis, and implementation brief are produced.",
+        "Given requirement sources are attached, when context is built, then AgentFlow writes requirement, business context, open questions, and context pack artifacts."
+      ],
+      "tests": [],
+      "status": "needs_rule"
+    }
+  ]
+}

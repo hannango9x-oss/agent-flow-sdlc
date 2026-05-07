@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+packages/*/dist/
+.agentflow/logs/
+.agentflow/runs/
+.agentflow/locks/
+.agentflow/backups/
+reports/
+

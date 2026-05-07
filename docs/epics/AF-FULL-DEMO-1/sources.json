@@ -1,0 +1,11 @@
+[
+  {
+    "id": "demo-login-checkout-requirement",
+    "title": "Login and checkout demo requirement",
+    "sourceType": "jira_ticket",
+    "usageType": "attach_to_epic",
+    "status": "context_built",
+    "affectedAreas": ["auth", "checkout", "payment"],
+    "revision": 1
+  }
+]

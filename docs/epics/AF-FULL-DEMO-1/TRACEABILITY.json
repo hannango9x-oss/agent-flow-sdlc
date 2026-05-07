@@ -1,0 +1,21 @@
+{
+  "epicId": "AF-FULL-DEMO-1",
+  "mode": "delivery",
+  "readiness": {
+    "score": 100,
+    "total": 6,
+    "ready": 6,
+    "needsAc": 0,
+    "needsRule": 0,
+    "needsTest": 0,
+    "blockers": []
+  },
+  "items": [
+    { "id": "REQ-LOGIN-01", "businessRules": ["BR-LOGIN-01"], "acceptanceCriteria": ["AC-LOGIN-01"], "tests": ["TC-LOGIN-01", "UAT-LOGIN-01"], "status": "ready" },
+    { "id": "REQ-LOGIN-02", "businessRules": ["BR-LOGIN-02"], "acceptanceCriteria": ["AC-LOGIN-02"], "tests": ["TC-LOGIN-02"], "status": "ready" },
+    { "id": "REQ-LOGIN-03", "businessRules": ["BR-LOGIN-03", "BR-CHECKOUT-04"], "acceptanceCriteria": ["AC-LOGIN-03"], "tests": ["TC-LOGIN-03", "UAT-LOGIN-02"], "status": "ready" },
+    { "id": "REQ-CHECKOUT-01", "businessRules": ["BR-CHECKOUT-01"], "acceptanceCriteria": ["AC-CHECKOUT-01"], "tests": ["TC-CHECKOUT-01", "UAT-CHECKOUT-01"], "status": "ready" },
+    { "id": "REQ-CHECKOUT-02", "businessRules": ["BR-CHECKOUT-02"], "acceptanceCriteria": ["AC-CHECKOUT-02"], "tests": ["TC-CHECKOUT-02", "UAT-CHECKOUT-02"], "status": "ready" },
+    { "id": "REQ-CHECKOUT-03", "businessRules": ["BR-CHECKOUT-03", "BR-CHECKOUT-04"], "acceptanceCriteria": ["AC-CHECKOUT-03"], "tests": ["TC-CHECKOUT-03"], "status": "ready" }
+  ]
+}

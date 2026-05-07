@@ -1,0 +1,47 @@
+{
+  "id": "upload-20260507173750-dashboard-intake-story",
+  "title": "Dashboard intake story",
+  "sourceType": "jira_ticket",
+  "usageType": "attach_to_epic",
+  "status": "context_built",
+  "sourceName": "Business goal: users can add and revise requirement sources from dashboard. Acceptance criteria: add source, update revision, view diff, rebuild context, run BA offline analysis.",
+  "sourcePath": "Business goal: users can add and revise requirement sources from dashboard. Acceptance criteria: add source, update revision, view diff, rebuild context, run BA offline analysis.",
+  "uploadedAt": "2026-05-07T17:37:50.329Z",
+  "attachedAt": "2026-05-07T17:37:50.329Z",
+  "target": {
+    "type": "epic",
+    "id": "AF-DASH-INTAKE-1"
+  },
+  "affectedAreas": [
+    "dashboard",
+    "intake"
+  ],
+  "confidence": 1,
+  "files": {
+    "metadata": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/metadata.json",
+    "original": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/source.txt",
+    "extracted": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/source.txt"
+  },
+  "notes": [
+    "Inline text source stored as source.txt.",
+    "Revision 1 archived at 2026-05-07T17:42:57.974Z.",
+    "Inline text source stored as source.txt."
+  ],
+  "revisedAt": "2026-05-07T17:42:57.980Z",
+  "revision": 2,
+  "contentHash": "1e1bc00f90ff62f596552dfcdcf838a77a99578aef450fa3a7456ac1968ef2aa",
+  "revisions": [
+    {
+      "revision": 1,
+      "archivedAt": "2026-05-07T17:42:57.974Z",
+      "sourceName": "Business goal: users can add requirement sources from dashboard. Acceptance criteria: add source, build context, run BA offline analysis.",
+      "sourcePath": "Business goal: users can add requirement sources from dashboard. Acceptance criteria: add source, build context, run BA offline analysis.",
+      "files": {
+        "metadata": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/revisions/rev-1/metadata.json",
+        "original": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/revisions/rev-1/source.txt",
+        "extracted": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/revisions/rev-1/source.txt"
+      }
+    }
+  ],
+  "contextBuiltAt": "2026-05-07T17:45:00.855Z"
+}

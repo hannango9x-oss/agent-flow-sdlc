@@ -1,0 +1,10 @@
+{
+  "AF-DASH-INTAKE-1": {
+    "promotedAt": "2026-05-07T17:44:48.582Z",
+    "artifacts": [
+      "docs/epics/AF-DASH-INTAKE-1/IMPLEMENTATION-BRIEF.md",
+      "docs/epics/AF-DASH-INTAKE-1/DOMAIN-MODEL.md",
+      "docs/epics/AF-DASH-INTAKE-1/BUSINESS-RULES.md"
+    ]
+  }
+}

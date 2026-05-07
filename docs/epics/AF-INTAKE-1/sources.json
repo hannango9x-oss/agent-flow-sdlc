@@ -1,0 +1,15 @@
+[
+  {
+    "id": "upload-20260507173258-agentflow-intake-sample",
+    "title": "agentflow intake sample",
+    "sourceType": "jira_ticket",
+    "usageType": "attach_to_epic",
+    "status": "context_built",
+    "affectedAreas": [
+      "checkout",
+      "payment"
+    ],
+    "metadata": "docs/uploads/2026-05-07/upload-20260507173258-agentflow-intake-sample/metadata.json",
+    "extracted": "docs/uploads/2026-05-07/upload-20260507173258-agentflow-intake-sample/extracted.md"
+  }
+]

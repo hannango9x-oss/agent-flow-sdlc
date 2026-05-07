@@ -1,0 +1,19 @@
+[
+  {
+    "id": "upload-20260507173750-dashboard-intake-story",
+    "title": "Dashboard intake story",
+    "sourceType": "jira_ticket",
+    "usageType": "attach_to_epic",
+    "status": "context_built",
+    "revision": 2,
+    "contentHash": "1e1bc00f90ff62f596552dfcdcf838a77a99578aef450fa3a7456ac1968ef2aa",
+    "revisedAt": "2026-05-07T17:42:57.980Z",
+    "contextBuiltAt": "2026-05-07T17:45:00.855Z",
+    "affectedAreas": [
+      "dashboard",
+      "intake"
+    ],
+    "metadata": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/metadata.json",
+    "extracted": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/source.txt"
+  }
+]

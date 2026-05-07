@@ -1,0 +1,90 @@
+{
+  "id": "AF-TESTFLOW-1",
+  "title": "TestFlow",
+  "description": "",
+  "status": "pending",
+  "createdAt": "2026-05-07T17:18:06.807Z",
+  "pipeline": "sdlc-full",
+  "agents": [
+    "plan",
+    "design",
+    "test-plan",
+    "implement",
+    "review",
+    "test-script",
+    "run-tests",
+    "test-analysis",
+    "release",
+    "monitor",
+    "doc-sync"
+  ],
+  "currentStep": 0,
+  "stepStates": [
+    {
+      "agent": "plan",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "design",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "test-plan",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "implement",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "review",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "test-script",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "run-tests",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "test-analysis",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "release",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "monitor",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    },
+    {
+      "agent": "doc-sync",
+      "status": "pending",
+      "startedAt": null,
+      "finishedAt": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Traceability - AF-FULL-DEMO-1
+
+| Requirement | Rule | Acceptance Criteria | Tests | Status |
+| --- | --- | --- | --- | --- |
+| REQ-LOGIN-01 | BR-LOGIN-01 | AC-LOGIN-01 | TC-LOGIN-01, UAT-LOGIN-01 | ready |
+| REQ-LOGIN-02 | BR-LOGIN-02 | AC-LOGIN-02 | TC-LOGIN-02 | ready |
+| REQ-LOGIN-03 | BR-LOGIN-03, BR-CHECKOUT-04 | AC-LOGIN-03 | TC-LOGIN-03, UAT-LOGIN-02 | ready |
+| REQ-CHECKOUT-01 | BR-CHECKOUT-01 | AC-CHECKOUT-01 | TC-CHECKOUT-01, UAT-CHECKOUT-01 | ready |
+| REQ-CHECKOUT-02 | BR-CHECKOUT-02 | AC-CHECKOUT-02 | TC-CHECKOUT-02, UAT-CHECKOUT-02 | ready |
+| REQ-CHECKOUT-03 | BR-CHECKOUT-03, BR-CHECKOUT-04 | AC-CHECKOUT-03 | TC-CHECKOUT-03 | ready |
+
+Readiness score: 100%.

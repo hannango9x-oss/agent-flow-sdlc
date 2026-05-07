@@ -1,0 +1,1 @@
+Business goal: users can add requirement sources from dashboard. Acceptance criteria: add source, build context, run BA offline analysis.

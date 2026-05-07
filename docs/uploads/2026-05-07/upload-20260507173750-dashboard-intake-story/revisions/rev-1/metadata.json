@@ -1,0 +1,29 @@
+{
+  "id": "upload-20260507173750-dashboard-intake-story",
+  "title": "Dashboard intake story",
+  "sourceType": "jira_ticket",
+  "usageType": "attach_to_epic",
+  "status": "context_built",
+  "sourceName": "Business goal: users can add requirement sources from dashboard. Acceptance criteria: add source, build context, run BA offline analysis.",
+  "sourcePath": "Business goal: users can add requirement sources from dashboard. Acceptance criteria: add source, build context, run BA offline analysis.",
+  "uploadedAt": "2026-05-07T17:37:50.329Z",
+  "attachedAt": "2026-05-07T17:37:50.329Z",
+  "target": {
+    "type": "epic",
+    "id": "AF-DASH-INTAKE-1"
+  },
+  "affectedAreas": [
+    "dashboard",
+    "intake"
+  ],
+  "confidence": 1,
+  "files": {
+    "metadata": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/metadata.json",
+    "original": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/source.txt",
+    "extracted": "docs/uploads/2026-05-07/upload-20260507173750-dashboard-intake-story/source.txt"
+  },
+  "notes": [
+    "Inline text source stored as source.txt."
+  ],
+  "contextBuiltAt": "2026-05-07T17:37:54.775Z"
+}

@@ -1,0 +1,401 @@
+version: '1.0'
+name: agentflow
+environment:
+  AGENTFLOW_TEST_COMMAND: ${env:AGENTFLOW_TEST_COMMAND}
+  AGENTFLOW_TEST_RETRIES: ${env:AGENTFLOW_TEST_RETRIES}
+  OPENAI_API_KEY: ${env:OPENAI_API_KEY}
+  ANTHROPIC_API_KEY: ${env:ANTHROPIC_API_KEY}
+  GROQ_API_KEY: ${env:GROQ_API_KEY}
+  GROQ_MODEL: ${env:GROQ_MODEL}
+state:
+  entity: epic
+  root: docs/epics
+  status_file: state.json
+sidebar:
+  views:
+    - type: agents-list
+    - type: skills-list
+    - type: pipelines-list
+    - type: run-history
+    - type: state-tree
+      state: epic
+      label: Epics
+providers:
+  openai:
+    provider: openai
+    default_model: gpt-5.4-mini
+    fallback_model: gpt-5.4-mini
+    api_key_env: OPENAI_API_KEY
+  anthropic:
+    provider: anthropic
+    default_model: claude-sonnet-4-5
+    fallback_model: claude-haiku-4-5
+    api_key_env: ANTHROPIC_API_KEY
+  groq:
+    provider: groq
+    default_model: llama-3.3-70b-versatile
+    fallback_model: llama-3.3-70b-versatile
+    api_key_env: GROQ_API_KEY
+model_routing:
+  openai:
+    provider: groq
+    model: llama-3.3-70b-versatile
+    fallback_model: llama-3.3-70b-versatile
+  analyze-tests:
+    provider: groq
+    model: llama-3.3-70b-versatile
+  ba-analyze-context:
+    provider: groq
+    model: llama-3.3-70b-versatile
+skills:
+  - id: test-executor
+    path: ./.agentflow/skills/test-executor.md
+  - id: test-analyzer
+    path: ./.agentflow/skills/test-analyzer.md
+  - id: hello-world
+    path: ./.agentflow/skills/hello-world.md
+  - id: code-reviewer
+    path: ./.agentflow/skills/code-reviewer.md
+  - id: test-converter
+    path: ./.agentflow/skills/test-converter.md
+  - id: doc-writer
+    path: ./.agentflow/skills/doc-writer.md
+  - id: release-notes
+    path: ./.agentflow/skills/release-notes.md
+  - id: epic
+    path: ./.agentflow/skills/epic.md
+  - id: prd
+    path: ./.agentflow/skills/prd.md
+  - id: business-analyst
+    path: ./.agentflow/skills/business-analyst.md
+  - id: tech-design
+    path: ./.agentflow/skills/tech-design.md
+  - id: test-plan
+    path: ./.agentflow/skills/test-plan.md
+  - id: execute-test
+    path: ./.agentflow/skills/execute-test.md
+  - id: test-script
+    path: ./.agentflow/skills/test-script.md
+  - id: review
+    path: ./.agentflow/skills/review.md
+  - id: release
+    path: ./.agentflow/skills/release.md
+  - id: monitor
+    path: ./.agentflow/skills/monitor.md
+  - id: doc-sync
+    path: ./.agentflow/skills/doc-sync.md
+  - id: advance-epic
+    path: ./.agentflow/skills/advance-epic.md
+  - id: publish
+    path: ./.agentflow/skills/publish.md
+  - id: plan
+    path: ./.agentflow/skills/plan.md
+  - id: design
+    path: ./.agentflow/skills/design.md
+  - id: implement
+    path: ./.agentflow/skills/implement.md
+agents:
+  - id: execute-tests
+    name: Execute Tests
+    skills:
+      - test-executor
+    runner: test_script
+    env:
+      AGENTFLOW_TEST_RETRIES: '1'
+    description: Runs the project test command and writes TEST-RESULT.md
+  - id: analyze-tests
+    name: Analyze Test Results
+    skills:
+      - test-analyzer
+    runner: openai
+    model: gpt-5.4-mini
+    description: Analyzes test result and writes a decision report
+  - id: ba-analyze-context
+    name: Business Analyst
+    skills:
+      - business-analyst
+    runner: openai
+    model: gpt-5.4-mini
+    capabilities:
+      - files
+    description: Analyzes intake context and writes domain, rule, AC, gap, and implementation brief artifacts.
+    inputs: REQUIREMENT.md, BUSINESS-CONTEXT.md, OPEN-QUESTIONS.md, CONTEXT-PACK.md, sources.json
+    outputs: DOMAIN-MODEL.md, BUSINESS-RULES.md, ACCEPTANCE-CRITERIA.md, GAP-ANALYSIS.md, IMPLEMENTATION-BRIEF.md
+    artifact: IMPLEMENTATION-BRIEF.md
+  - id: plan
+    name: Product Owner
+    skills:
+      - plan
+    runner: openai
+    model: gpt-5.4
+    capabilities:
+      - files
+      - github
+    description: Product Owner phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: PRD.md
+    artifact: PRD.md
+  - id: design
+    name: Tech Lead
+    skills:
+      - design
+    runner: openai
+    model: gpt-5.4
+    capabilities:
+      - files
+      - github
+    description: Tech Lead phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: TECH-DESIGN.md
+    artifact: TECH-DESIGN.md
+  - id: test-plan
+    name: QA Engineer
+    skills:
+      - test-plan
+    runner: openai
+    model: gpt-5.4-mini
+    capabilities:
+      - files
+      - github
+    description: QA Engineer phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: TEST-PLAN.md
+    artifact: TEST-PLAN.md
+  - id: implement
+    name: Developer
+    skills:
+      - implement
+    runner: openai
+    model: gpt-5.4
+    capabilities:
+      - files
+      - github
+    description: Developer phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: feature branch / PR
+    artifact: feature branch / PR
+  - id: review
+    name: Auto Reviewer
+    skills:
+      - review
+    runner: openai
+    model: gpt-5.4
+    capabilities:
+      - files
+      - github
+    description: Auto Reviewer phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: APPROVAL.md
+    artifact: APPROVAL.md
+  - id: test-script
+    name: QA Script Writer
+    skills:
+      - test-script
+    runner: openai
+    model: gpt-5.4-mini
+    capabilities:
+      - files
+      - github
+    description: QA Script Writer phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: TEST-SCRIPT.md
+    artifact: TEST-SCRIPT.md
+  - id: run-tests
+    name: Automated Test Runner
+    skills:
+      - test-executor
+    runner: test_script
+    env:
+      AGENTFLOW_TEST_RETRIES: '1'
+    capabilities:
+      - files
+      - github
+    description: Automated Test Runner phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: TEST-RESULT.md
+    artifact: TEST-RESULT.md
+  - id: test-analysis
+    name: Test Result Analyst
+    skills:
+      - test-analyzer
+    runner: openai
+    model: gpt-5.4-mini
+    capabilities:
+      - files
+      - github
+    description: Test Result Analyst phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: TEST-ANALYSIS.md
+    artifact: TEST-ANALYSIS.md
+  - id: delivery-readiness
+    name: Delivery Readiness Gate
+    skills:
+      - test-analyzer
+    runner: custom
+    runner_path: ./.agentflow/runners/delivery-readiness.mjs
+    capabilities:
+      - files
+    description: Deterministic delivery readiness gate after tests and test analysis.
+    inputs: TEST-PLAN.md, TEST-SCRIPT.md, TEST-RESULT.md, TEST-ANALYSIS.md, APPROVAL.md
+    outputs: DELIVERY-READINESS.md
+    artifact: DELIVERY-READINESS.md
+  - id: release
+    name: Release Manager
+    skills:
+      - release
+    runner: openai
+    model: gpt-5.4-mini
+    capabilities:
+      - files
+      - github
+    description: Release Manager phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: RELEASE-NOTES.md
+    artifact: RELEASE-NOTES.md
+  - id: monitor
+    name: SRE
+    skills:
+      - monitor
+    runner: openai
+    model: gpt-5.4-mini
+    capabilities:
+      - files
+      - github
+    description: SRE phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: HEALTH-REPORT.md
+    artifact: HEALTH-REPORT.md
+  - id: doc-sync
+    name: Archivist
+    skills:
+      - doc-sync
+    runner: openai
+    model: gpt-5.4-mini
+    capabilities:
+      - files
+      - github
+    description: Archivist phase in the SDLC pipeline.
+    inputs: Epic context and upstream SDLC artifacts
+    outputs: DOC-REVERSE-SYNC.md
+    artifact: DOC-REVERSE-SYNC.md
+pipelines:
+  - id: test-pipeline
+    steps:
+      - agent: execute-tests
+        produces:
+          - reports/{epic}/TEST-RESULT.md
+        auto_review: true
+        auto_review_runner: ./.agentflow/validators/check-test-result.mjs
+      - agent: analyze-tests
+        requires:
+          - reports/{epic}/TEST-RESULT.md
+        produces:
+          - reports/{epic}/TEST-ANALYSIS.md
+        human_review: true
+    on_failure: stop
+  - id: sdlc-full
+    steps:
+      - agent: ba-analyze-context
+        requires:
+          - docs/epics/{epic}/CONTEXT-PACK.md
+          - docs/epics/{epic}/REQUIREMENT.md
+        produces:
+          - docs/epics/{epic}/DOMAIN-MODEL.md
+          - docs/epics/{epic}/BUSINESS-RULES.md
+          - docs/epics/{epic}/ACCEPTANCE-CRITERIA.md
+          - docs/epics/{epic}/GAP-ANALYSIS.md
+          - docs/epics/{epic}/IMPLEMENTATION-BRIEF.md
+          - docs/epics/{epic}/TRACEABILITY.json
+          - docs/epics/{epic}/TRACEABILITY.md
+          - docs/epics/{epic}/BUSINESS-READINESS.md
+          - docs/epics/{epic}/READINESS-CHECK.md
+        auto_review: true
+        auto_review_runner: ./.agentflow/validators/check-context-readiness.mjs
+        human_review: true
+      - agent: plan
+        requires:
+          - docs/epics/{epic}/IMPLEMENTATION-BRIEF.md
+          - docs/epics/{epic}/ACCEPTANCE-CRITERIA.md
+        produces:
+          - docs/epics/{epic}/PRD.md
+        human_review: true
+      - agent: design
+        requires:
+          - docs/epics/{epic}/PRD.md
+        produces:
+          - docs/epics/{epic}/TECH-DESIGN.md
+        human_review: true
+      - agent: test-plan
+        requires:
+          - docs/epics/{epic}/PRD.md
+          - docs/epics/{epic}/TECH-DESIGN.md
+        produces:
+          - docs/epics/{epic}/TEST-PLAN.md
+        human_review: true
+      - agent: implement
+        requires:
+          - docs/epics/{epic}/TECH-DESIGN.md
+          - docs/epics/{epic}/TEST-PLAN.md
+        produces:
+          - docs/epics/{epic}/IMPLEMENTATION-NOTES.md
+        human_review: true
+      - agent: review
+        requires:
+          - docs/epics/{epic}/PRD.md
+          - docs/epics/{epic}/TECH-DESIGN.md
+        produces:
+          - docs/epics/{epic}/APPROVAL.md
+        human_review: true
+      - agent: test-script
+        requires:
+          - docs/epics/{epic}/TEST-PLAN.md
+        produces:
+          - docs/epics/{epic}/TEST-SCRIPT.md
+        human_review: true
+      - agent: run-tests
+        requires:
+          - docs/epics/{epic}/TEST-SCRIPT.md
+        produces:
+          - reports/{epic}/TEST-RESULT.md
+        auto_review: true
+        auto_review_runner: ./.agentflow/validators/check-test-result.mjs
+      - agent: test-analysis
+        requires:
+          - reports/{epic}/TEST-RESULT.md
+        produces:
+          - reports/{epic}/TEST-ANALYSIS.md
+        human_review: true
+      - agent: delivery-readiness
+        requires:
+          - docs/epics/{epic}/TEST-PLAN.md
+          - docs/epics/{epic}/TEST-SCRIPT.md
+          - reports/{epic}/TEST-RESULT.md
+          - reports/{epic}/TEST-ANALYSIS.md
+          - docs/epics/{epic}/APPROVAL.md
+        produces:
+          - docs/epics/{epic}/DELIVERY-READINESS.md
+        auto_review: true
+        auto_review_runner: ./.agentflow/validators/check-delivery-readiness.mjs
+        human_review: true
+      - agent: release
+        requires:
+          - docs/epics/{epic}/APPROVAL.md
+          - reports/{epic}/TEST-ANALYSIS.md
+          - docs/epics/{epic}/DELIVERY-READINESS.md
+        produces:
+          - docs/epics/{epic}/RELEASE-NOTES.md
+        human_review: true
+      - agent: monitor
+        requires:
+          - docs/epics/{epic}/RELEASE-NOTES.md
+        produces:
+          - docs/epics/{epic}/HEALTH-REPORT.md
+        human_review: true
+      - agent: doc-sync
+        requires:
+          - docs/epics/{epic}/PRD.md
+          - docs/epics/{epic}/TECH-DESIGN.md
+        produces:
+          - docs/epics/{epic}/DOC-REVERSE-SYNC.md
+        human_review: true
+    on_failure: stop
